@@ -1,0 +1,32 @@
+.env
+__pycache__/
+*.pyc
+profiles/
+reports/
+logs/
+*.log
+.vercel
+__analysis_context.txt
+__item*_*.txt
+__item*_*.html
+backtest_cache/
+
+# Large source media (kept locally, too big for GitHub)
+videos/
+telegram/
+# Rebuildable vector index (kb/load_chroma.py)
+kb/chroma/
+kb/video_chunks.jsonl
+# Proprietary course content derived from the Telegram group (local only)
+signals.jsonl
+kb/*.jsonl
+kb/review_sample.csv
+kb/qc_report.txt
+
+# Private strategy documents and research output (kept out of the public copy)
+strategy/*.md
+!strategy/README.md
+strategy_backup_*/
+backtest_playbook*.json
+discovered.json
+PRODUCT_NOTES.md
