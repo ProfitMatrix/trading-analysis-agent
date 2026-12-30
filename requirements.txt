@@ -1,0 +1,9 @@
+anthropic>=0.30.0
+python-dotenv>=1.0.0
+mplfinance==0.12.10b0
+yfinance>=0.2.40
+pandas>=2.2.0
+numpy>=1.26.0
+requests>=2.31.0
+streamlit>=1.36.0
+MetaTrader5>=5.0.5488; sys_platform == "win32"  # optional — only needed when DATA_SOURCE=mt5

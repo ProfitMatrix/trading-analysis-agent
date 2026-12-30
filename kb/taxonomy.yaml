@@ -1,0 +1,113 @@
+# Shared vocabulary for kb/signals_tagged.jsonl and kb/video_chunks.jsonl.
+# Values marked "# added" were not in the original spec; they were added because the data needs them.
+
+concept:
+  - liquidity_sweep
+  - order_block
+  - fvg
+  - bos
+  - choch
+  - supply_demand
+  - support_resistance   # on Flip King charts: the black horizontal lines he labels 'daily levels'
+  - trendline
+  - double_top_bottom
+  - session_high_low   # added: charts mark Asia/London/NY-AM/lunch/PM session highs & lows (AS.H, NYAM.L...) as key levels
+  - true_day_open      # added: 'True Day Open' line labelled on many 2026 charts and used as an entry level
+  - other
+
+setup_type:
+  - reversal
+  - continuation
+  - breakout
+  - range
+  - unclear
+
+timeframe:
+  - 1m
+  - 4m    # added
+  - 5m
+  - 8m    # added
+  - 10m   # added
+  - 15m
+  - 25m   # added
+  - 30m   # added: common on Flip King charts
+  - 45m   # added
+  - 1h
+  - 2h    # added
+  - 3h    # added
+  - 4h
+  - D
+  - unknown
+
+session:          # decided from the timestamp converted to America/New_York
+  - asia          # 19:00-02:59 NY
+  - london        # 03:00-07:59 NY
+  - ny            # 08:00-16:59 NY
+  - unknown       # 17:00-18:59 NY (post-close / rollover) or no timestamp
+
+rule_type:
+  - entry
+  - exit
+  - stop
+  - risk
+  - filter
+  - psychology
+
+outcome:
+  - tp1
+  - tp2
+  - tp3
+  - sl
+  - be
+  - closed_profit   # added: most results are "+120 pips" / "close gold 110 pips" with no TP level named
+  - closed_loss     # added: manual close in loss without the SL being hit
+  - unknown
+
+market:           # added: needed for video_chunks.markets[] and to normalise chat pair slang
+  - forex
+  - metals
+  - indices
+  - energy
+  - crypto
+
+# Chat slang -> canonical pair. Used by the grouper; extend here, not in code.
+pair_aliases:
+  XAUUSD: [gold, goldd, xau, xauusd, xauusd.pro]
+  NAS100: [nas, nas100, nasdaq, nq, us100, ustec]
+  US30:   [us30, dow, dj30, ym]
+  SPX500: [spx, spx500, us500, sp500]
+  USOIL:  [oil, usoil, wti, xtiusd]
+  BTCUSD: [btc, bitcoin, btcusd]
+  USDJPY: [uj, usdjpy]
+  GBPJPY: [gj, gbpjpy]
+  GBPUSD: [gu, gbpusd]
+  EURUSD: [eu, eurusd]
+  AUDUSD: [au, audusd]
+  EURJPY: [ej, eurjpy]
+  AUDJPY: [aj, audjpy]
+  USDCAD: [uc, usdcad]
+  AUDCAD: [audcad]
+  NZDUSD: [nu, nzdusd]
+  EURGBP: [eg, eurgbp]
+  USDCHF: [usdchf]
+  GBPAUD: [gbpaud]
+  EURAUD: [euraud]
+  CADJPY: [cadjpy]
+  GBPCAD: [gbpcad]
+  XAGUSD: [silver, xagusd]
+  GER40:  [dax, ger40, de40, ger30]
+  ETHUSD: [eth, ethusd, ethereum]
+# Any other 6-letter FX code (e.g. CHFJPY, EURNZD) is matched generically.
+# Bare "30" means US30 only next to buy/sell (e.g. "sell 30", "30 buys").
+
+pair_market:
+  XAUUSD: metals
+  XAGUSD: metals
+  NAS100: indices
+  US30: indices
+  GER40: indices
+  ETHUSD: crypto
+  SPX500: indices
+  USOIL: energy
+  BTCUSD: crypto
+  _default: forex

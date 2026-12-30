@@ -1,0 +1,59 @@
+name: Daily Trading Report
+
+# Generates the report in the cloud (no PC needed) and auto-uploads it to the
+# GEO backend, which the dashboard reads. main.py uploads itself via cloud_upload.py
+# when CLOUD_API_URL + API_TOKEN are set (provided here from repo Secrets).
+
+on:
+  schedule:
+    # Mon 13:30 UTC  ≈  08:30 America/Chicago (CDT; shifts ~1h under CST in winter).
+    - cron: "30 13 * * 1"
+  workflow_dispatch: {}        # lets you run it on demand from the Actions tab
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      FINNHUB_KEY:       ${{ secrets.FINNHUB_KEY }}
+      ALPHA_VANTAGE_KEY: ${{ secrets.ALPHA_VANTAGE_KEY }}
+      TWELVE_DATA_KEY:   ${{ secrets.TWELVE_DATA_KEY }}
+      API_TOKEN:         ${{ secrets.API_TOKEN }}
+      CLOUD_API_URL:     ${{ secrets.CLOUD_API_URL }}
+      MPLBACKEND: Agg     # headless matplotlib (chart generation has no display)
+      BROWSER: echo       # make main.py's webbrowser.open() a harmless no-op in CI
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true   # precompiled R binaries → rugarch installs fast
+
+      - name: Install R packages
+        run: Rscript -e 'install.packages(c("TTR","jsonlite","pracma","rugarch"))'
+
+      - name: Install Python deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate & upload report
+        run: |
+          mkdir -p reports logs
+          python main.py < /dev/null
+
+      - name: Save report as build artifact (for inspection)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trading-report
+          path: reports/
+          if-no-files-found: ignore
